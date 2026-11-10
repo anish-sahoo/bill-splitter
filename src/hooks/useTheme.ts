@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import type { ThemeName } from "@core/theme";
+
+export type { ThemeName } from "@core/theme";
 
 // Dawn and dusk are the painted scenes; flat is the plain black-and-white
 // look from v1, which follows the system's light/dark setting.
-export type ThemeName = "dawn" | "dusk" | "flat";
-
 export interface Theme {
   name: ThemeName;
   /** Dark palette: dusk, or flat on a dark-mode system */

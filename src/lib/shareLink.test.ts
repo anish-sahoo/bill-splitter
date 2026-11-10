@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bill } from "../types";
-import { decodeBill, encodeBill } from "./shareLink";
+import { decodeBill, encodeBill, encodeBillFragment } from "./shareLink";
 
 const bill: Bill = {
   id: "bill1",
@@ -30,6 +30,12 @@ describe("share links", () => {
     const encoded = await encodeBill(bill);
     expect(encoded).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(await decodeBill(encoded)).toEqual(bill);
+  });
+
+  it("encodes a link fragment that decodes to the same bill", async () => {
+    const fragment = await encodeBillFragment(bill);
+    expect(fragment.startsWith("#")).toBe(true);
+    expect(await decodeBill(fragment.slice(1))).toEqual(bill);
   });
 
   it("returns null for garbage", async () => {
