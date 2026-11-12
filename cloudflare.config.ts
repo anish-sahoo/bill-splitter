@@ -11,6 +11,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      APP_ORIGIN: bindings.text("https://bills.asahoo.dev"),
       MCP_RATE_LIMIT: bindings.rateLimit({
         namespace: "1001",
         simple: { limit: 60, period: 60 },

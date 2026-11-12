@@ -2,17 +2,17 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { buildBill } from "./buildBill";
 import { createBillInput } from "./toolInput";
 
-export function createMcpServer() {
+export function createMcpServer(appOrigin: string) {
   const server = new McpServer({ name: "bill-splitter", version: "1.0.0" });
   server.registerTool(
     "create_bill",
     {
       description:
-        "Create a validated bill from receipt details. Costs are total item amounts in integer cents. Assign each item with personNames.",
+        "Create a validated bill from receipt details and return its share URL. Costs are total item amounts in integer cents. Assign each item with personNames.",
       inputSchema: createBillInput,
     },
     async (input) => {
-      const result = await buildBill(input);
+      const result = await buildBill(input, appOrigin);
 
       return {
         content: [{ type: "text", text: JSON.stringify(result) }],

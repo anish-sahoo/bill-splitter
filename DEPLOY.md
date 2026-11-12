@@ -26,9 +26,10 @@ interpret the receipt and provide the bill title, people, receipts, item costs
 in integer cents, quantities, item assignments by person name, payer, tax, tip,
 and split modes.
 
-The tool returns the validated bill and a URL fragment. Combine the fragment
-with the app's origin and `/view?theme=dawn` to make a share link. The bill is
-encoded in the fragment and is not stored by the Worker.
+The tool returns the validated bill, its URL fragment, and a ready-to-open share
+link at `https://bills.asahoo.dev/view?theme=flat#...`. The app origin comes
+from the `APP_ORIGIN` binding in `cloudflare.config.ts`. The bill is encoded in
+the fragment and is not stored by the Worker.
 
 The endpoint applies a per-IP limit of 60 requests per minute using Cloudflare's
 Rate Limiting binding. This is approximate and enforced separately in each

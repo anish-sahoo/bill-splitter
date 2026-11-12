@@ -1,9 +1,9 @@
 import { createId } from "@core/ids";
 import { encodeBillFragment } from "@core/shareLink";
 import { billSchema, receiptSchema, type Bill } from "@core/types";
-import type { CreateBillInput } from "@mcp/schema";
+import type { CreateBillInput } from "@mcp/toolInput";
 
-export async function buildBill(input: CreateBillInput) {
+export async function buildBill(input: CreateBillInput, appOrigin: string) {
   const personIds = new Map(input.people.map((person) => [person.name, createId()]));
 
   if (personIds.size !== input.people.length) {
@@ -51,5 +51,11 @@ export async function buildBill(input: CreateBillInput) {
     updatedAt: timestamp,
   });
 
-  return { bill, fragment: await encodeBillFragment(bill) };
+  const fragment = await encodeBillFragment(bill);
+
+  return {
+    bill,
+    fragment,
+    url: `${appOrigin}/view?theme=flat${fragment}`,
+  };
 }
