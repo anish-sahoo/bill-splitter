@@ -5,6 +5,7 @@ import { SceneCanvas } from "./components/motion/SceneCanvas";
 import { isThemeName, ThemeContext, useThemeState } from "./hooks/useTheme";
 import { BillEditor } from "./pages/BillEditor";
 import { BillsPage } from "./pages/BillsPage";
+import { McpGuide } from "./pages/McpGuide";
 import { ReceiptView } from "./pages/ReceiptView";
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
             <Route path="/" element={<BillsPage onThemeChange={setTheme} />} />
             <Route path="/bills/:billId" element={<BillEditor onThemeChange={setTheme} />} />
             <Route path="/view" element={<ReceiptView />} />
+            <Route path="/mcp-guide" element={<McpGuide onThemeChange={setTheme} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
