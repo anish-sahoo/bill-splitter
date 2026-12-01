@@ -8,7 +8,7 @@ export function createMcpServer(appOrigin: string) {
     "create_bill",
     {
       description:
-        "Create a validated bill from receipt details and return its share URL. Costs are total item amounts in integer cents. Assign each item with personNames.",
+        "Create a validated bill from receipt details and return its share URL. Costs are total item amounts in integer cents. Assign each item with personNames. For tax and tip, give either a percent (taxPercent, tipPercent) or an amount in cents (taxCents, tipCents), not both.",
       inputSchema: createBillInput,
     },
     async (input) => {

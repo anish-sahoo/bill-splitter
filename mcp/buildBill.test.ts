@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { receiptTotals } from "@core/calc";
 import { decodeBill } from "@core/shareLink";
+import type { CreateBillInput } from "@mcp/toolInput";
 import { buildBill } from "@mcp/buildBill";
 
 describe("MCP bill creation", () => {
@@ -16,9 +18,9 @@ describe("MCP bill creation", () => {
               { name: "Soup", costCents: 1200, quantity: 1, personNames: ["Ana"] },
               { name: "Tea", costCents: 500, quantity: 1, personNames: ["Ben"] },
             ],
-            tax: 5,
+            taxPercent: 5,
             taxMode: "proportional",
-            tip: 0,
+            tipPercent: 0,
             tipMode: "even",
           },
         ],
@@ -42,9 +44,9 @@ describe("MCP bill creation", () => {
             {
               name: "Cafe",
               items: [{ name: "Tea", costCents: 500, quantity: 1, personNames: ["Ben"] }],
-              tax: 0,
+              taxPercent: 0,
               taxMode: "proportional",
-              tip: 0,
+              tipPercent: 0,
               tipMode: "even",
             },
           ],
@@ -52,5 +54,40 @@ describe("MCP bill creation", () => {
         "https://bills.asahoo.dev",
       ),
     ).rejects.toThrow("Unknown person: Ben");
+  });
+
+  const receiptWith = (extra: Partial<CreateBillInput["receipts"][number]>): CreateBillInput => ({
+    title: "Lunch",
+    people: [{ name: "Ana" }, { name: "Ben" }],
+    receipts: [
+      {
+        name: "",
+        paidBy: "Ana",
+        items: [{ name: "Plates", costCents: 3333, quantity: 1, personNames: ["Ana", "Ben"] }],
+        taxMode: "proportional",
+        tipMode: "even",
+        ...extra,
+      },
+    ],
+  });
+
+  it("turns tax and tip amounts in cents into the same totals", async () => {
+    for (const cents of [1, 277, 712, 999, 3332]) {
+      const { bill } = await buildBill(
+        receiptWith({ taxCents: cents, tipCents: cents + 1 }),
+        "https://bills.asahoo.dev",
+      );
+
+      const totals = receiptTotals(bill.receipts[0]!);
+
+      expect(totals.taxCents).toBe(cents);
+      expect(totals.tipCents).toBe(cents + 1);
+    }
+  });
+
+  it("rejects tax given as both a percent and an amount", async () => {
+    await expect(
+      buildBill(receiptWith({ taxPercent: 8, taxCents: 266 }), "https://bills.asahoo.dev"),
+    ).rejects.toThrow("Give taxPercent or taxCents, not both");
   });
 });

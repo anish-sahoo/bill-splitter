@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SNAPPY, TAP } from "../../constants/motion";
 import { useTheme, type ThemeName } from "../../hooks/useTheme";
 import { ThemeMenu } from "./ThemeMenu";
@@ -25,6 +25,7 @@ export function Header({
   shareLabel?: string;
 }) {
   const { flat } = useTheme();
+  const onGuide = useLocation().pathname === "/mcp-guide";
 
   return (
     <header className="sticky top-0 z-30 px-4 sm:px-6 pt-3">
@@ -62,6 +63,18 @@ export function Header({
               {shareLabel}
             </motion.button>
           )}
+          <Link
+            to="/mcp-guide"
+            aria-current={onGuide ? "page" : undefined}
+            title="Use Bill Splitter from ChatGPT, Claude and other AI apps"
+            className={`${PILL} flex items-center ${
+              onGuide
+                ? "bg-black/5 text-zinc-900 dark:bg-white/10 dark:text-white"
+                : "text-zinc-600 hover:bg-black/5 hover:text-zinc-900 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white"
+            }`}
+          >
+            MCP
+          </Link>
           <ThemeMenu onChange={onThemeChange} />
         </div>
       </div>
